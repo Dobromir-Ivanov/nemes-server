@@ -3,10 +3,12 @@ var controllers = require('../controllers');
 
 module.exports = function(app){
 
-    app.get('/progress', controllers.nemes.getIndesignFileProgress);
+    app.get('/indesign/progress', controllers.indesign.getFileProgress);
 
-    app.get('/nemes', controllers.nemes.getIndesignStatus);
-    app.post('/nemes', 
+    app.get('/indesign/execution/file', controllers.indesign.getExecutionFile);
+    app.get('/indesign/execution/status', controllers.indesign.getExecutionStatus);
+
+    app.post('/indesign/create-file', 
         // step 1
         controllers.nemes.createJsonFile,
 

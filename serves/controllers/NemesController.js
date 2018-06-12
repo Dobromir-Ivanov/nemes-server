@@ -5,6 +5,7 @@ var exec = require('child_process').execFile;
 var fs = require('fs');
 var findRemoveSync = require('find-remove');
 
+
 // InDesign : localhost (Dodi)
 var executablePath = 'C:\\Program Files (x86)\\Adobe\\Adobe InDesign CS6\\InDesign.exe';
 
@@ -14,8 +15,8 @@ var executablePath = 'C:\\Program Files (x86)\\Adobe\\Adobe InDesign CS6\\InDesi
 var directoryJsonFiles = rootPath + 'files-meneger/input-json-files/';
 var directoryIndesignFiles = rootPath + 'files-meneger/output-indesign-files/';
 var directoryTemporaryFiles = rootPath + 'files-meneger/temp/';
+var fileLogs = rootPath + 'logs.log';
 
-var indesignFilePogress = 'C:\\nemes-server\\progress-indesign-file.log';
 var nameCurentFile = null;
 
 module.exports = {
@@ -89,30 +90,11 @@ module.exports = {
         setIndesignStatus(false);
         console.log('Process is finished.');
 		res.end();
-    },
-
-    getIndesignStatus(req, res, next){
-        var data = fs.readFileSync(__dirname + '/../../logs.log');
-        var respons = {
-            indesigExecution: JSON.parse(data).indesigExecution
-        };
-        
-        res.send(JSON.stringify(respons));
-    },
-
-    getIndesignFileProgress(req, res, next){
-        var data = null;
-
-        while(!!!data){
-            data = fs.readFileSync(indesignFilePogress, 'utf8');
-        }
-        
-        res.send(data);
     }
 }
 
 function setIndesignStatus(status){
-    var data = fs.readFileSync(__dirname + '/../../logs.log', 'utf8');
+    var data = fs.readFileSync(fileLogs, 'utf8');
     var jsonData = JSON.parse(data);
 
     if(jsonData != undefined && jsonData.indesigExecution != undefined){
@@ -124,5 +106,5 @@ function setIndesignStatus(status){
     }
     
     console.log('Set InDesig status: ' + status);
-    fs.writeFileSync(__dirname + '/../../logs.log', JSON.stringify(jsonData));
+    fs.writeFileSync(fileLogs, JSON.stringify(jsonData));
 }
