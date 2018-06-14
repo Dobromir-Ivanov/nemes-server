@@ -32,7 +32,7 @@ module.exports = {
 
         
         respons = 'data: '+ JSON.stringify(dataValue) + os.EOL;
-        respons += 'retry: 500' + os.EOL;
+        respons += 'retry: 1000' + os.EOL;
         respons += os.EOL;
         
         res.send(respons);

@@ -8,8 +8,9 @@ module.exports = function(app, config){
     app.set('view engine', 'pug');
     app.set('views', config.rootPath + '/public/view');
 	
-    // Add headers
-	app.use('/indesign/progress', function (req, res, next) {
+	// Add headers
+	
+	app.use(function (req, res, next) {
 
 		// Website you wish to allow to connect
 		res.setHeader('Access-Control-Allow-Origin', 'http://192.168.1.7');
@@ -23,6 +24,11 @@ module.exports = function(app, config){
 		// Set to true if you need the website to include cookies in the requests sent
 		// to the API (e.g. in case you use sessions)
 		res.setHeader('Access-Control-Allow-Credentials', true);
+		
+		// Pass to next layer of middleware
+		next();
+	});
+	app.use('/indesign/progress', function (req, res, next) {
 
 		res.setHeader('Content-Type', 'text/event-stream');
 		res.setHeader('Cache-Control', 'no-cache');
